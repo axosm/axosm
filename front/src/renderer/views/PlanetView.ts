@@ -76,9 +76,9 @@ export class PlanetView extends BaseView {
       // Customize color based on tile properties
       let tileColor = 0x2e8b57; // Default Sea/Standard color
       if (tile.tile_type === 'plains') {
-        tileColor = 0x558b2f; 
+        tileColor = 0x558b2f;
       }
-      
+
       // Highlight owned tiles (e.g., player territory tint)
       if (tile.owner_player_id !== null) {
         tileColor = 0x1976d2; // Blue tint for player-owned territory
@@ -94,8 +94,8 @@ export class PlanetView extends BaseView {
 
       // Outline wireframe
       const lineGeo = new THREE.BufferGeometry().setFromPoints([...boundaryPoints, boundaryPoints[0]]);
-      const lineMat = new THREE.LineBasicMaterial({ 
-        color: tile.owner_player_id !== null ? 0x64b5f6 : 0x00ffcc 
+      const lineMat = new THREE.LineBasicMaterial({
+        color: tile.owner_player_id !== null ? 0x64b5f6 : 0x00ffcc
       });
       const wireframe = new THREE.Line(lineGeo, lineMat);
 
@@ -146,5 +146,6 @@ export class PlanetView extends BaseView {
   public onLeave(): void {}
 }
 
+aaaaaaaa
 bug on overlapping tiles
 https://gemini.google.com/app/15eb5c73fedd0c1f

@@ -1,6 +1,6 @@
+[!NOTE] : this file is not meant for agents but is something I add when prompting an LLM to add a little bit of a context.
+
 This is a Browser MMO (Massively Multiplayer Online) RTS (Real-Time Strategy) game inspired by classics like Ogame or Tribal Wars. The game also take inspiration from games like Civilization and Stellaris.
-
-
 
 Game is tick based instead of turn based.
 
