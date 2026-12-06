@@ -59,6 +59,12 @@ export class PlanetView extends BaseView {
       const tileCenter = getTileCenter(tile.face, tile.u, tile.v, this.subdivision, this.planetRadius);
       const boundaryPoints = getTileVertices(tile.face, tile.u, tile.v, this.subdivision, this.planetRadius);
 
+      console.log('subdivision ' + this.subdivision);
+      console.log('planetRadius ' + this.planetRadius);
+      console.log('fefewwgsdwf23rwr3itr3ut38t38');
+      console.log(tile);
+      console.log(tileCenter);
+      console.log(boundaryPoints);
       const positions: number[] = [];
       for (let i = 0; i < boundaryPoints.length; i++) {
         const nextIdx = (i + 1) % boundaryPoints.length;
@@ -145,7 +151,3 @@ export class PlanetView extends BaseView {
   public update(delta: number): void {}
   public onLeave(): void {}
 }
-
-aaaaaaaa
-bug on overlapping tiles
-https://gemini.google.com/app/15eb5c73fedd0c1f

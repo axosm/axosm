@@ -1,7 +1,5 @@
 use crate::game::proc_gen::seed::{PLANET_TAG, derive_seed};
-use crate::game::proc_gen::tile::{
-    Tile, calculate_tile_properties, get_hex_neighbors,
-};
+use crate::game::proc_gen::tile::{Tile, calculate_tile_properties, get_hex_neighbors};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum PlanetType {
@@ -80,12 +78,7 @@ impl Planet {
     }
 
     /// Retrieve neighbor tile locations along with their calculated procedural states.
-    pub fn query_tile_with_neighbors(
-        &self,
-        face: u8,
-        u: u32,
-        v: u32,
-    ) -> (Tile, Vec<Tile>) {
+    pub fn query_tile_with_neighbors(&self, face: u8, u: u32, v: u32) -> (Tile, Vec<Tile>) {
         let center = self.query_tile(face, u, v);
         let neighbor_coords = get_hex_neighbors(face, u, v, self.subdivision);
 
