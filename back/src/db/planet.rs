@@ -4,6 +4,7 @@ use sqlx::prelude::FromRow;
 pub struct PlanetRow {
     pub id: i64,
     pub seed: i64,
+    pub subdivision: i32,
     pub x: i64,
     pub y: i64,
     pub z: i64,

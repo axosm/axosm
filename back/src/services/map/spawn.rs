@@ -4,9 +4,12 @@ use crate::db::tile::TileRow;
 // src/spawns.rs
 use crate::dto::state::GameStateDto;
 use crate::game::game_init;
-use crate::maths::goldberg;
 use crate::game::proc_gen::seed::WORLD_SEED;
-use crate::repositories::{buildings_repo, player_state_repo, players_repo, tiles_repo, units_repo};
+use crate::maths::goldberg;
+use crate::repositories::planets_repo::fetch_planet_by_id;
+use crate::repositories::{
+    buildings_repo, player_state_repo, players_repo, tiles_repo, units_repo,
+};
 use anyhow::Result;
 use sqlx::SqlitePool;
 
@@ -41,6 +44,8 @@ pub async fn load_or_initialize_player(pool: &SqlitePool, player_id: i64) -> Res
     let mut visible_coords = Vec::new();
 
     if let Some(target_planet_id) = primary_planet_id {
+        let planet = fetch_planet_by_id(pool, target_planet_id).await?;
+        let subdivision = planet.subdivision;
         // Collect coordinates from units on this planet
         for unit in units.iter() {
             if let (Some(planet_id), Some(face), Some(u), Some(v)) = (
@@ -51,6 +56,7 @@ pub async fn load_or_initialize_player(pool: &SqlitePool, player_id: i64) -> Res
             ) {
                 if planet_id == target_planet_id {
                     let neighbors = goldberg::get_tile_neighbors_in_radius(
+                        subdivision as u32,
                         face as u8,
                         u as u32,
                         v as u32,
@@ -66,6 +72,7 @@ pub async fn load_or_initialize_player(pool: &SqlitePool, player_id: i64) -> Res
             if let (Some(face), Some(u), Some(v)) = (building.face, building.u, building.v) {
                 if building.planet_id == target_planet_id {
                     let neighbors = goldberg::get_tile_neighbors_in_radius(
+                        subdivision as u32,
                         face as u8,
                         u as u32,
                         v as u32,
@@ -84,10 +91,11 @@ pub async fn load_or_initialize_player(pool: &SqlitePool, player_id: i64) -> Res
 
     // 4. Fetch Tiles for active coords
     let fetched_tiles = match primary_planet_id {
-        Some(planet_id) => tiles_repo::fetch_tiles_by_coordinates(pool, planet_id, &visible_coords).await?,
+        Some(planet_id) => {
+            tiles_repo::fetch_tiles_by_coordinates(pool, planet_id, &visible_coords).await?
+        }
         None => Vec::new(),
     };
-
 
     // 5. Merge Strategy: Map DB states over visible math coordinates
     let mut tile_map: HashMap<(u8, u32, u32), TileRow> = fetched_tiles
@@ -99,7 +107,7 @@ pub async fn load_or_initialize_player(pool: &SqlitePool, player_id: i64) -> Res
         visible_coords
             .iter()
             .map(|&(face, u, v)| {
-                // If the tile exists in the database, use it. 
+                // If the tile exists in the database, use it.
                 // Otherwise, generate a virtual/default procedural tile row on the fly.
                 tile_map.remove(&(face, u, v)).unwrap_or_else(|| {
                     TileRow {

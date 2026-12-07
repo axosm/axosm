@@ -28,7 +28,7 @@ pub async fn insert_initial_player_state(
             .await?
             .last_insert_rowid(),
     };
-println!("weqiwueqi 1");
+    println!("weqiwueqi 1");
     // 2. Get or Create Star System
     let star_system_id = match sqlx::query_scalar::<_, i64>(
         "SELECT id FROM star_systems WHERE galaxy_id = ? AND x = ? AND y = ? AND z = ?",
@@ -54,7 +54,7 @@ println!("weqiwueqi 1");
         .last_insert_rowid(),
     };
 
-println!("weqiwueqi 2");
+    println!("weqiwueqi 2");
     // 3. Get or Create Planet
     let planet_id = match sqlx::query_scalar::<_, i64>(
         "SELECT id FROM planets WHERE star_system_id = ? AND x = ? AND y = ? AND z = ?",
@@ -81,7 +81,7 @@ println!("weqiwueqi 2");
         .last_insert_rowid(),
     };
 
-println!("weqiwueqi 3");
+    println!("weqiwueqi 3");
     // 4. Claim Tile for Player
     let tile_id = sqlx::query(
         "INSERT INTO planet_tiles (planet_id, face, u, v, tile_type, yield_quality, rare_deposit, owner_player_id)
@@ -101,7 +101,7 @@ println!("weqiwueqi 3");
     .inspect_err(|e| tracing::error!("Failed to insert planet tile: {:?}", e))?
     .last_insert_rowid();
 
-println!("weqiwueqi 4");
+    println!("weqiwueqi 4");
     // // 5. Spawn Initial Headquarters Building
     // Note : no starting building
     // buildings_repo::create_building(tx, player_id, "colony_hub", planet_id, tile_id, 1000, 1000).await?;
